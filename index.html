@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SIGNAL / LOST · 3D 网页公网版</title>
+<title>SIGNAL / LOST · 88 秒 3D 无人机目标跟踪</title>
 <style>
 :root{
   --ink:#07100f;--panel:#0b1512;--paper:#eaf4ec;--muted:#91a89b;
-  --lime:#c8f56a;--cyan:#67e8f9;--orange:#ffb26b;
-  --line:rgba(200,245,106,.20);
+  --lime:#c8f56a;--cyan:#67e8f9;--orange:#ffb26b;--line:rgba(200,245,106,.20);
   --mono:"Cascadia Code","SFMono-Regular",Consolas,monospace;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--ink);color:var(--paper)}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh;overflow-x:hidden;
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh;
   background:radial-gradient(circle at 45% 0%,#10251b 0,#07100f 58%)}
 a{color:inherit}
 .top{max-width:1800px;margin:0 auto;padding:20px 28px 14px;display:flex;align-items:center;gap:18px;
@@ -27,10 +26,12 @@ a{color:inherit}
 .video-col{min-width:0}
 .frame{background:#000;border:1px solid rgba(200,245,106,.25);box-shadow:0 24px 70px rgba(0,0,0,.5)}
 video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
-.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
-.chapter{appearance:none;border:1px solid rgba(170,210,190,.18);background:rgba(8,20,15,.72);
-  color:rgba(230,244,234,.68);padding:9px 8px 8px;text-align:left;cursor:pointer;min-width:0;
-  transition:border-color .2s,background .2s,color .2s}
+.chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.chapter{
+  appearance:none;border:1px solid rgba(170,210,190,.18);background:rgba(8,20,15,.72);
+  color:rgba(230,244,234,.68);padding:9px 8px 8px;text-align:left;cursor:pointer;
+  min-width:0;transition:border-color .2s,background .2s,color .2s
+}
 .chapter:hover{border-color:rgba(200,245,106,.5);color:#fff}
 .chapter.active{border-color:var(--lime);background:rgba(200,245,106,.10);color:#fff}
 .chapter b{display:block;font:700 10px/1.2 var(--mono);letter-spacing:.12em;color:var(--lime);margin-bottom:4px}
@@ -40,8 +41,10 @@ video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
   font:500 11px/1.6 var(--mono);color:rgba(220,236,226,.46)}
 .subline b{color:rgba(235,247,238,.78);font-weight:600}
 .subline a{color:var(--lime);text-decoration:none;border-bottom:1px solid rgba(200,245,106,.3)}
-.panel{min-height:560px;border:1px solid rgba(200,245,106,.22);background:rgba(8,18,14,.78);
-  padding:18px 18px 16px;position:relative;overflow:hidden}
+.panel{
+  min-height:520px;border:1px solid rgba(200,245,106,.22);background:rgba(8,18,14,.78);
+  padding:18px 18px 16px;position:relative;overflow:hidden
+}
 .panel::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;
   background:linear-gradient(90deg,var(--lime),rgba(200,245,106,0))}
 .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
@@ -66,7 +69,7 @@ video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
 .flow span{border:1px solid rgba(103,232,249,.25);padding:6px 7px;color:var(--cyan)}
 .flow b{color:rgba(220,238,226,.35);font-weight:400}
 .bars{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.bar{display:grid;grid-template-columns:92px 1fr 38px;gap:7px;align-items:center;font:600 10px/1.2 var(--mono);color:rgba(225,240,230,.66)}
+.bar{display:grid;grid-template-columns:86px 1fr 38px;gap:7px;align-items:center;font:600 10px/1.2 var(--mono);color:rgba(225,240,230,.66)}
 .bar i{height:6px;background:rgba(255,255,255,.08);display:block}
 .bar i b{display:block;height:100%;background:var(--cyan)}
 .bar.bad i b{background:var(--orange)}
@@ -77,12 +80,11 @@ video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
 @media(max-width:1100px){
   .layout{grid-template-columns:1fr}
   .panel{min-height:0}
-  .chapters{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
   .mobile-note{display:block}
 }
 @media(max-width:640px){
-  .top{padding:14px 14px 10px;gap:10px;flex-wrap:wrap}
-  .top > span:last-child{display:none}
+  .top{padding:14px 14px 10px;gap:10px}
   .wrap{padding:0 14px 24px}
   .top .tag{display:none}
   .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -93,9 +95,9 @@ video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
 <body>
 <header class="top">
   <span class="brand">SIGNAL<i>/</i>LOST</span>
-  <span>TOSRL · 3D CITY</span>
+  <span>TOSRL · FIELD FILM</span>
   <span class="sp"></span>
-  <span class="tag">90 SEC · 8 CHAPTERS</span>
+  <span class="tag">88 SEC · 6 CHAPTERS</span>
   <span>640×360 · WEB</span>
 </header>
 
@@ -103,114 +105,96 @@ video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
   <div class="layout">
     <section class="video-col">
       <div class="frame">
-        <video id="film" controls playsinline preload="auto" poster="video/poster3d.jpg">
-          <source src="video/signal-lost-3d-web.mp4" type="video/mp4">
-          你的浏览器不支持 HTML5 视频。请直接播放 <b>video/signal-lost-3d-web.mp4</b>。
+        <video id="film" controls playsinline preload="metadata" poster="video/poster88.jpg">
+          <source src="video/signal-lost-88-natural-web.mp4" type="video/mp4">
+          你的浏览器不支持 HTML5 视频。请直接播放 <b>video/signal-lost-88-natural-web.mp4</b>。
         </video>
       </div>
 
       <div class="chapters" id="chapters">
-        <button class="chapter active" data-start="0" type="button"><b>01</b><span>目标出现</span><em>00:00–00:06</em></button>
-        <button class="chapter" data-start="6" type="button"><b>02</b><span>链路断了</span><em>00:06–00:14</em></button>
-        <button class="chapter" data-start="14" type="button"><b>03</b><span>世界不是全知的</span><em>00:14–00:24</em></button>
-        <button class="chapter" data-start="24" type="button"><b>04</b><span>把过去调出来</span><em>00:24–00:34</em></button>
-        <button class="chapter" data-start="34" type="button"><b>05</b><span>连续地转弯</span><em>00:34–00:44</em></button>
-        <button class="chapter" data-start="44" type="button"><b>06</b><span>什么算好</span><em>00:44–00:54</em></button>
-        <button class="chapter" data-start="54" type="button"><b>07</b><span>从撞墙到绕行</span><em>00:54–01:10</em></button>
-        <button class="chapter" data-start="70" type="button"><b>08</b><span>第二次失联</span><em>01:10–01:32</em></button>
+        <button class="chapter active" data-start="0" type="button"><b>01</b><span>任务建立</span><em>00:00–00:11</em></button>
+        <button class="chapter" data-start="11" type="button"><b>02</b><span>当前观测缺失</span><em>00:11–00:24</em></button>
+        <button class="chapter" data-start="24" type="button"><b>03</b><span>Transformer 编码历史</span><em>00:24–00:40</em></button>
+        <button class="chapter" data-start="40" type="button"><b>04</b><span>SAC 输出动作</span><em>00:40–00:58</em></button>
+        <button class="chapter" data-start="58" type="button"><b>05</b><span>策略怎样学会</span><em>00:58–01:14</em></button>
+        <button class="chapter" data-start="74" type="button"><b>06</b><span>恢复观测与闭环</span><em>01:14–01:28</em></button>
       </div>
 
       <div class="subline">
         <span><b>空格</b> 播放/暂停</span>
         <span><b>← →</b> 快退/快进 5s</span>
-        <span>视频内已烧录章节标题、字幕与算法提示</span>
-        <a href="video/signal-lost-3d-web.mp4" download>下载 MP4</a>
+        <span><b>全屏</b> 画面内保留章节、字幕与算法提示</span>
+        <a href="subs88.vtt" download>下载 WebVTT 字幕</a>
       </div>
     </section>
 
     <aside class="panel" aria-live="polite">
       <div class="panel-head">
         <div>
-          <div class="k" id="panelKicker">SCENE 01 / LOCK</div>
-          <div class="t" id="panelTitle">目标出现</div>
+          <div class="k" id="panelKicker">SCENE 01 / MISSION</div>
+          <div class="t" id="panelTitle">任务建立</div>
         </div>
         <div class="no" id="panelNo">01</div>
       </div>
 
       <article class="article active" data-panel="0">
-        <p class="lead">黄昏城市，目标车辆沿路行驶。无人机升空，第一次锁定目标；链路稳定。</p>
+        <p class="lead">无人机跟踪一辆移动巡检车。它必须同时保持跟踪并避开前方建筑；这是同一段连续飞行。</p>
         <div class="rows">
           <div class="row"><div class="lab">TASK</div><div class="val">跟踪移动目标</div></div>
-          <div class="row"><div class="lab">CONSTRAINT</div><div class="val">避开楼体 · 保持链路</div></div>
-          <div class="row"><div class="lab">SCENE</div><div class="val">城市街段 · 前方道路转角</div></div>
+          <div class="row"><div class="lab">CONSTRAINT</div><div class="val">避开障碍 · 不穿楼体</div></div>
+          <div class="row"><div class="lab">SCENE</div><div class="val">园区街段 · 前方道路转角</div></div>
         </div>
-        <div class="chips"><span class="chip">UAV</span><span class="chip">目标车辆</span><span class="chip dim">楼体遮挡</span></div>
-        <div class="note">链路青色虚线表示观测正常。</div>
+        <div class="chips"><span class="chip">UAV</span><span class="chip">巡检车</span><span class="chip dim">楼体</span></div>
+        <div class="note">画面标注“观众视角”用于区分车辆实况与算法输入。</div>
       </article>
 
       <article class="article" data-panel="1">
-        <p class="lead">目标拐进楼后，通信中断。没有记忆的基线只能沿旧方向继续飞，很快逼近障碍。</p>
+        <p class="lead">当前目标信息缺失，但历史观测仍在。车辆继续前进，策略只能依赖已经收到的观测。</p>
         <div class="rows">
-          <div class="row"><div class="lab">LINK</div><div class="val"><em>LOST</em> · 当前目标缺失</div></div>
-          <div class="row"><div class="lab">LAST SEEN</div><div class="val"><i>保留</i> 位置 / 速度</div></div>
-          <div class="row"><div class="lab">BASELINE</div><div class="val">沿旧方向外推</div></div>
+          <div class="row"><div class="lab">CURRENT TARGET</div><div class="val"><em>—</em> 缺失</div></div>
+          <div class="row"><div class="lab">HISTORY</div><div class="val"><i>保留</i> · 进入后续编码</div></div>
+          <div class="row"><div class="lab">OTHER CHANNELS</div><div class="val">姿态 / 速度 / 障碍距离</div></div>
         </div>
-        <div class="note">画面里的目标仍在前进；算法输入已经拿不到当前目标状态。</div>
-      </article>
-
-      <article class="article" data-panel="2">
-        <p class="lead">无人机看不到完整世界，只能拿到带缺口的目标观测。缺口不是噪声，它必须从历史里推断目标去了哪里。</p>
-        <div class="chips"><span class="chip">当前目标 —</span><span class="chip">历史保留</span><span class="chip dim">部分可观测</span></div>
         <div class="bars">
           <div class="bar"><span>观测通道</span><i><b style="width:78%"></b></i><em>3/4</em></div>
           <div class="bar bad"><span>目标通道</span><i><b style="width:0%"></b></i><em>—</em></div>
         </div>
-        <div class="note">真实世界 vs agent 观测：车辆实况存在，但策略只能依赖已收到的观测。</div>
+        <div class="note">当前格显示破折号；历史卡片保留各自时间戳。</div>
+      </article>
+
+      <article class="article" data-panel="2">
+        <p class="lead">TOSRL 把近期观测排列成序列。Transformer 编码器关联不同时刻的信息，把序列压缩成状态表征。</p>
+        <div class="flow"><span>近期观测序列</span><b>→</b><span>Transformer 编码器</span><b>→</b><span>状态表征</span></div>
+        <div class="chips"><span class="chip">仅展示部分历史</span><span class="chip">注意力连线 · 机制示意</span></div>
+        <div class="note">编码器输出是“状态表征”，不是精确补回的目标坐标；历史为决策提供上下文。</div>
       </article>
 
       <article class="article" data-panel="3">
-        <p class="lead">过去十二帧观测进入 Transformer。注意力回到目标消失前的速度与位置，预测它从哪条街出现。</p>
-        <div class="flow"><span>近期观测</span><b>→</b><span>Transformer 编码器</span><b>→</b><span>状态表征</span></div>
-        <div class="chips"><span class="chip">12 帧</span><span class="chip">8 头注意力</span><span class="chip">机制示意</span></div>
-        <div class="note">编码器输出是状态表征，不是精确补回的目标坐标。</div>
-      </article>
-
-      <article class="article" data-panel="4">
-        <p class="lead">策略输出速度、航向、爬升。无人机提前切向预测位置，绕过楼体，重新捕获目标。</p>
+        <p class="lead">SAC 策略根据编码后的信息输出连续控制动作。无人机调整方向，绕过前方楼体；执行后再读取新观测。</p>
         <div class="flow"><span>状态表征</span><b>→</b><span>SAC 策略</span><b>→</b><span>连续动作</span></div>
         <div class="rows">
           <div class="row"><div class="lab">ACTION</div><div class="val">速度 / 航向 / 爬升</div></div>
-          <div class="row"><div class="lab">AFTER</div><div class="val">读取新观测，再作下一次决定</div></div>
+          <div class="row"><div class="lab">AFTER EXECUTION</div><div class="val">获取下一次观测</div></div>
         </div>
-        <div class="note">控制箭头为动作示意，不是提前规划好的完整航线。</div>
+        <div class="note">控制箭头注明“动作示意”；输出箭头消失，避免被看作提前规划好的完整航线。</div>
+      </article>
+
+      <article class="article" data-panel="4">
+        <p class="lead">训练时，策略在仿真中反复与环境交互。每一步产生观测、动作和奖励；SAC 利用回放中的经验更新价值估计和策略。</p>
+        <div class="flow"><span>仿真采样</span><b>→</b><span>奖励反馈</span><b>→</b><span>经验回放</span><b>→</b><span>更新策略</span></div>
+        <div class="bars">
+          <div class="bar"><span>TRACK KEPT</span><i><b style="width:86%"></b></i><em>保持</em></div>
+          <div class="bar bad"><span>COLLISION</span><i><b style="width:14%"></b></i><em>结束</em></div>
+        </div>
+        <div class="note">“仿真训练回放”用于解释交互产生经验；不是推理阶段的实时画面。</div>
       </article>
 
       <article class="article" data-panel="5">
-        <p class="lead">跟得更紧、离障碍更远、动作更顺，分别得到不同奖励。奖励把飞行行为变成可学习的信号。</p>
-        <div class="bars">
-          <div class="bar"><span>跟踪误差</span><i><b style="width:82%"></b></i><em>+</em></div>
-          <div class="bar bad"><span>碰撞惩罚</span><i><b style="width:28%"></b></i><em>−</em></div>
-          <div class="bar"><span>障碍距离</span><i><b style="width:64%"></b></i><em>+</em></div>
-          <div class="bar"><span>动作平滑</span><i><b style="width:58%"></b></i><em>+</em></div>
-          <div class="bar"><span>能耗</span><i><b style="width:36%"></b></i><em>−</em></div>
+        <p class="lead">目标信息恢复，新观测进入序列。无人机重复编码、决策和执行；这个闭环就是 TOSRL 处理观测缺失、同时完成跟踪与避障的核心。</p>
+        <div class="flow"><span>接收观测</span><b>→</b><span>更新序列</span><b>→</b><span>编码</span><b>→</b><span>决策</span><b>→</b><span>执行</span></div>
+        <div class="rows">
+          <div class="row"><div class="lab">EVALUATION</div><div class="val">论文在不同目标信息缺失率下评估跟踪率与碰撞率</div></div>
         </div>
-        <div class="note">奖励数值为教学示意，用于解释奖励构成。</div>
-      </article>
-
-      <article class="article" data-panel="6">
-        <p class="lead">并行环境反复试错。回报上升，碰撞率下降；策略从撞墙，学会绕行。</p>
-        <div class="flow"><span>仿真采样</span><b>→</b><span>奖励反馈</span><b>→</b><span>经验回放</span><b>→</b><span>更新策略</span></div>
-        <div class="bars">
-          <div class="bar"><span>TRACKING</span><i><b style="width:91%"></b></i><em>91%</em></div>
-          <div class="bar bad"><span>COLLISION</span><i><b style="width:6%"></b></i><em>6%</em></div>
-        </div>
-        <div class="note">训练曲线与数值为教学示意，不是论文原始实验数据。</div>
-      </article>
-
-      <article class="article" data-panel="7">
-        <p class="lead">新场景，第二次失联，链路断得更久。无人机没有停，它用记忆继续；目标重新捕获。</p>
-        <div class="flow"><span>观测恢复</span><b>→</b><span>更新序列</span><b>→</b><span>编码</span><b>→</b><span>决策</span><b>→</b><span>执行</span></div>
-        <div class="chips"><span class="chip">最高跟踪率</span><span class="chip">最低碰撞率</span><span class="chip">更少参数</span></div>
         <div class="doi">Knowledge-Based Systems 290 (2024) 111604 · DOI: 10.1016/j.knosys.2024.111604</div>
       </article>
 
@@ -226,16 +210,14 @@ video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
   const articles = Array.from(document.querySelectorAll('.article'));
   const meta = { k: document.getElementById('panelKicker'), t: document.getElementById('panelTitle'), n: document.getElementById('panelNo') };
   const META = [
-    ['SCENE 01 / LOCK','目标出现','01'],
-    ['SCENE 02 / DROPOUT','链路断了','02'],
-    ['SCENE 03 / POMDP','世界不是全知的','03'],
-    ['SCENE 04 / MEMORY','把过去调出来','04'],
-    ['SCENE 05 / ACTION','连续地转弯','05'],
-    ['SCENE 06 / REWARD','什么算好','06'],
-    ['SCENE 07 / TRAINING','从撞墙到绕行','07'],
-    ['SCENE 08 / DEPLOY','第二次失联','08']
+    ['SCENE 01 / MISSION','任务建立','01'],
+    ['SCENE 02 / PARTIAL OBSERVABILITY','当前观测缺失','02'],
+    ['SCENE 03 / TRANSFORMER ENCODER','编码历史','03'],
+    ['SCENE 04 / SAC ACTOR','连续动作','04'],
+    ['SCENE 05 / TRAINING','策略怎样学会','05'],
+    ['SCENE 06 / CLOSED LOOP','恢复观测与闭环','06']
   ];
-  const STARTS = [0,6,14,24,34,44,54,70];
+  const STARTS = [0,11,24,40,58,74];
   let current = -1;
 
   function indexAt(t){
@@ -266,18 +248,16 @@ video{display:block;width:100%;aspect-ratio:16/9;height:auto;background:#000}
     });
   });
   ['timeupdate','seeked','play','pause','loadedmetadata'].forEach(ev=>video.addEventListener(ev,sync));
-  video.addEventListener('ended',()=>setPanel(7));
+  video.addEventListener('ended',()=>setPanel(5));
   document.addEventListener('keydown',e=>{
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
     if (e.code === 'Space') { e.preventDefault(); if (video.paused) video.play(); else video.pause(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); video.currentTime = Math.max(0, video.currentTime - 5); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); video.currentTime = Math.min(video.duration || 92, video.currentTime + 5); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); video.currentTime = Math.min(video.duration || 88, video.currentTime + 5); }
   });
   sync();
 })();
 </script>
 </body>
 </html>
-
-
 
